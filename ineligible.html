@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Not Eligible - Cash App</title>
+
+    <!-- ADDED: Font Awesome CDN for the new icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap");
+
+      @font-face {
+        font-family: "CashMarket";
+        src: url(font/CashSans-Regular.otf);
+        font-display: swap;
+      }
+
+      :root {
+        --font-family: "CashMarket", "Inter", -apple-system, BlinkMacSystemFont,
+          sans-serif;
+        --cash-green: #00d54b;
+
+        /* Light Mode */
+        --background-color-light: #ffffff;
+        --text-color-light: #000000;
+        --subtext-color-light: #6c6c6c;
+        --button-bg-light: #e8e9ea;
+        --border-color-light: #e8e9ea;
+
+        /* Dark Mode */
+        --background-color-dark: #000000;
+        --text-color-dark: #ffffff;
+        --subtext-color-dark: #7d7d7d;
+        --button-bg-dark: #2c2c2e;
+        --border-color-dark: #2c2c2e;
+      }
+
+      :root {
+        --background-color: var(--background-color-light);
+        --text-color: var(--text-color-light);
+        --subtext-color: var(--subtext-color-light);
+        --button-bg: var(--button-bg-light);
+        --border-color: var(--border-color-light);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background-color: var(--background-color-dark);
+          --text-color: var(--text-color-dark);
+          --subtext-color: var(--subtext-color-dark);
+          --button-bg: var(--button-bg-dark);
+          --border-color: var(--border-color-dark);
+        }
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background-color: var(--background-color);
+      }
+      body {
+        font-family: var(--font-family);
+        color: var(--text-color);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* UPDATED: Header styling for full-width border */
+      .page-header {
+        width: 100%;
+        padding: 20px 5%; /* Use responsive padding */
+        box-sizing: border-box;
+        flex-shrink: 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .cash-app-logo {
+        width: 35px;
+        height: 35px;
+        border-radius: 6px;
+      }
+      .logo-dark {
+        display: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        .logo-light {
+          display: none;
+        }
+        .logo-dark {
+          display: block;
+        }
+      }
+
+      .content-wrapper {
+        flex-grow: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        padding-bottom: 10vh;
+      }
+
+      .message-container {
+        max-width: 400px;
+      }
+
+      /* UPDATED: Styles for the Font Awesome icon */
+      .status-icon {
+        font-size: 50px; /* Control size with font-size */
+        color: var(--subtext-color); /* Use color instead of fill */
+        margin: 0 auto 25px auto;
+      }
+
+      h1 {
+        font-size: clamp(1.8rem, 6vw, 2.2rem);
+        font-weight: 800;
+        line-height: 1.3;
+        margin: 0 0 15px 0;
+      }
+
+      p {
+        color: var(--subtext-color);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin: 0 0 40px 0;
+        font-weight: 400;
+      }
+
+      .cta-button {
+        background-color: var(--button-bg);
+        color: var(--text-color);
+        text-decoration: none;
+        padding: 16px 32px;
+        border-radius: 28px;
+        font-size: 1rem;
+        font-weight: 700;
+        display: inline-block;
+        transition: transform 0.2s ease;
+      }
+      .cta-button:hover {
+        transform: scale(1.03);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page-header">
+      <img
+        src="icon/64px-Cashapp.png"
+        alt="Cash App Logo"
+        class="cash-app-logo logo-light"
+      />
+      <img
+        src="icon/icons8-cash-app-96.png"
+        alt="Cash App Logo"
+        class="cash-app-logo logo-dark"
+      />
+    </header>
+
+    <main class="content-wrapper">
+      <div class="message-container">
+        <!-- UPDATED: Replaced SVG with Font Awesome icon -->
+        <i class="fa-solid fa-shield-halved status-icon"></i>
+
+        <h1>We're sorry, you are not eligible</h1>
+
+        <p>
+          Giveaway eligibility is determined by a variety of factors including
+          account history and region. Unfortunately, your account does not meet
+          the current criteria for this offer.
+        </p>
+
+        <!-- Replace "#" with the link to your homepage (e.g., "login.html") -->
+        <a href="https://cash.app/" class="cta-button">Return to Home</a>
+      </div>
+    </main>
+  </body>
+</html>

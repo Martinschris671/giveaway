@@ -18,6 +18,8 @@
           sans-serif;
         --cash-green: #00d54b;
         --dark-green: #006400;
+
+        /* Light Mode */
         --background-color-light: #ffffff;
         --text-color-light: #000000;
         --subtext-color-light: #6c6c6c;
@@ -26,6 +28,8 @@
         --secondary-button-bg-light: #e8e9ea;
         --border-color-light: #e8e9ea;
         --error-color: #ff453a;
+
+        /* Dark Mode */
         --background-color-dark: #000000;
         --text-color-dark: #ffffff;
         --subtext-color-dark: #7d7d7d;
@@ -250,8 +254,8 @@
         margin: 20px 0;
       }
       .button-group button {
-        padding: 16px;
-        border-radius: 28px;
+        padding: 10px;
+        border-radius: 30px;
         font-size: 1rem;
         font-weight: 700;
         border: none;
@@ -268,26 +272,33 @@
         color: var(--secondary-button-text);
       }
 
-      /* --- UPDATED: Button shape fixing styles --- */
+      /* --- UPDATED: Button styles for image spinner --- */
       #continue-btn {
         background-color: var(--cash-green);
         color: #ffffff;
-        position: relative; /* Container for absolute elements */
-        min-height: 57px; /* Fixed height based on padding + font */
+        position: relative;
+        min-height: 57px;
         box-sizing: border-box;
+        overflow: hidden;
       }
       #continue-btn-text,
-      #lottie-button-spinner {
+      #continue-btn-spinner-img {
         position: absolute;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
         transition: opacity 0.2s ease-in-out;
       }
-      #lottie-button-spinner {
+      #continue-btn-spinner-img {
         width: 30px;
         height: 30px;
-        opacity: 0; /* Hidden by default */
+        opacity: 0;
+      }
+      #continue-btn.loading #continue-btn-text {
+        opacity: 0;
+      }
+      #continue-btn.loading #continue-btn-spinner-img {
+        opacity: 1;
       }
       #continue-btn:disabled {
         color: rgba(255, 255, 255, 0.7);
@@ -296,6 +307,17 @@
       }
       #continue-btn:disabled:hover {
         transform: none;
+      }
+      @keyframes spin {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+      .spinning {
+        animation: spin 1s linear infinite;
       }
 
       .error-message {
@@ -490,8 +512,13 @@
             <div class="button-group">
               <button type="button" id="toggle-input-btn">Use email</button>
               <button type="submit" id="continue-btn" disabled>
+                <!-- UPDATED: Replaced Lottie with image spinner -->
                 <span id="continue-btn-text">Continue</span>
-                <div id="lottie-button-spinner"></div>
+                <img
+                  src="icon/green_spinner_thick_monochrome-white.png"
+                  alt="Loading"
+                  id="continue-btn-spinner-img"
+                />
               </button>
             </div>
 
@@ -597,14 +624,12 @@
         let isPhoneVisible = true;
 
         const continueBtn = document.getElementById("continue-btn");
-        const continueBtnText = document.getElementById("continue-btn-text");
-        const buttonSpinnerContainer = document.getElementById(
-          "lottie-button-spinner"
+        // UPDATED: Script variables for image spinner
+        const continueBtnSpinner = document.getElementById(
+          "continue-btn-spinner-img"
         );
         const emailInput = document.getElementById("email-input");
         const phoneInput = document.getElementById("phone-input");
-
-        let buttonSpinnerAnimation = null;
 
         const updateContinueButton = () => {
           if (isPhoneVisible) {
@@ -697,9 +722,11 @@
           clearError(phoneInput, phoneError)
         );
 
+        // UPDATED: Replaced Lottie logic with simpler image spinner logic
         continueBtn.addEventListener("click", (e) => {
           e.preventDefault();
-          if (continueBtn.disabled) return;
+          if (continueBtn.disabled || continueBtn.classList.contains("loading"))
+            return;
           clearAllErrors();
 
           let isValid = false;
@@ -737,50 +764,8 @@
 
           if (isValid) {
             continueBtn.disabled = true;
-            continueBtnText.style.opacity = "0";
-            buttonSpinnerContainer.style.opacity = "1";
-
-            if (!buttonSpinnerAnimation) {
-              try {
-                buttonSpinnerAnimation = lottie.loadAnimation({
-                  container: buttonSpinnerContainer,
-                  renderer: "svg",
-                  loop: true,
-                  autoplay: false,
-                  path: "spinner.json", // Use your original spinner file
-                });
-                // --- NEW: Theme spinner to white on load ---
-                buttonSpinnerAnimation.addEventListener("DOMLoaded", () => {
-                  const whiteColor = [1, 1, 1]; // RGB for white (normalized 0-1)
-                  buttonSpinnerAnimation.renderer.elements.forEach(
-                    (element) => {
-                      if (element.data.ty === 4) {
-                        // Shape layer
-                        element.data.shapes.forEach((shape) => {
-                          if (shape.it) {
-                            shape.it.forEach((item) => {
-                              if (item.ty === "fl" || item.ty === "st") {
-                                // Fill or Stroke
-                                if (item.c && item.c.k) {
-                                  item.c.k[0] = whiteColor[0];
-                                  item.c.k[1] = whiteColor[1];
-                                  item.c.k[2] = whiteColor[2];
-                                }
-                              }
-                            });
-                          }
-                        });
-                      }
-                    }
-                  );
-                });
-              } catch (error) {
-                console.error("Button spinner failed to load", error);
-                window.location.href = redirectUrl;
-                return;
-              }
-            }
-            buttonSpinnerAnimation.play();
+            continueBtn.classList.add("loading");
+            continueBtnSpinner.classList.add("spinning");
 
             setTimeout(() => {
               window.location.href = redirectUrl;
