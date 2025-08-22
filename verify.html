@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enter Confirmation Code - Cash App</title>
+    <style>
+      /* All CSS remains identical to the previous version */
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap");
+      @font-face {
+        font-family: "CashMarket";
+        src: url(font/CashSans-Regular.otf);
+        font-display: swap;
+      }
+      :root {
+        --font-family: "CashMarket", "Inter", -apple-system, BlinkMacSystemFont,
+          sans-serif;
+        --cash-green: #00d54b;
+        /* Light Mode */
+        --background-color-light: #ffffff;
+        --text-color-light: #000000;
+        --subtext-color-light: #6c6c6c;
+        --input-background-light: #ffffff;
+        --input-placeholder-light: #cccccc;
+        --border-color-light: #e8e9ea;
+        /* Dark Mode */
+        --background-color-dark: #000000;
+        --text-color-dark: #ffffff;
+        --subtext-color-dark: #7d7d7d;
+        --input-background-dark: #000000;
+        --input-placeholder-dark: #6a6a6a;
+        --border-color-dark: #2c2c2e;
+      }
+      :root {
+        --background-color: var(--background-color-light);
+        --text-color: var(--text-color-light);
+        --subtext-color: var(--subtext-color-light);
+        --input-background: var(--input-background-light);
+        --input-placeholder: var(--input-placeholder-light);
+        --border-color: var(--border-color-light);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background-color: var(--background-color-dark);
+          --text-color: var(--text-color-dark);
+          --subtext-color: var(--subtext-color-dark);
+          --input-background: var(--input-background-dark);
+          --input-placeholder: var(--input-placeholder-dark);
+          --border-color: var(--border-color-dark);
+        }
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background-color: var(--background-color);
+      }
+      body {
+        font-family: var(--font-family);
+        color: var(--text-color);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        overflow: hidden;
+      }
+      .page-wrapper {
+        width: 100%;
+        height: 100%;
+        overflow-y: auto;
+      }
+      .verify-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 400px;
+        min-height: 100%;
+        margin: 0 auto;
+        padding: 0 20px 20px 20px;
+        box-sizing: border-box;
+      }
+      .verify-header {
+        padding: 20px 0;
+        flex-shrink: 0;
+        margin: 0 -20px;
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .cash-app-logo {
+        width: 35px;
+        height: 35px;
+        border-radius: 6px;
+      }
+      .logo-dark {
+        display: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        .logo-light {
+          display: none;
+        }
+        .logo-dark {
+          display: block;
+        }
+      }
+      .verify-form {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .form-content {
+        margin-top: 30px;
+      }
+      .form-content h1 {
+        font-size: clamp(2rem, 8vw, 2.5rem);
+        margin: 0 0 15px 0;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+      .sent-to-text {
+        color: var(--subtext-color);
+        font-size: 1rem;
+        margin: 0;
+        font-weight: 400;
+        line-height: 1.5;
+      }
+      .sent-to-target {
+        color: var(--text-color);
+        font-size: 1rem;
+        font-weight: 700;
+        word-break: break-all;
+      }
+      .get-help {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 20px 0 40px 0;
+        text-decoration: none;
+      }
+      .get-help-icon {
+        width: 24px;
+        height: 24px;
+      }
+      .get-help-text {
+        color: var(--cash-green);
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      .input-group {
+        margin-bottom: 20px;
+      }
+      .input-group label {
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: block;
+      }
+      .input-wrapper {
+        background-color: var(--input-background);
+        border-radius: 16px;
+        border: 2px solid var(--border-color);
+        transition: border-color 0.3s ease;
+      }
+      .input-wrapper:focus-within {
+        border-color: var(--cash-green);
+      }
+      .input-wrapper input {
+        background: none;
+        border: none;
+        outline: none;
+        color: var(--text-color);
+        font-size: 1rem;
+        padding: 20px;
+        width: 100%;
+        font-family: var(--font-family);
+        font-weight: 400;
+        box-sizing: border-box;
+        caret-color: var(--cash-green);
+      }
+      input::placeholder {
+        color: var(--input-placeholder);
+        font-weight: 400;
+      }
+      #continue-btn {
+        background-color: var(--cash-green);
+        color: var(--background-color-dark);
+        padding: 15px;
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        font-family: var(--font-family);
+        width: 100%;
+        transition: transform 0.2s ease, background-color 0.3s ease;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 24px;
+      }
+      #continue-btn:hover:not(:disabled) {
+        transform: scale(1.03);
+      }
+      #continue-btn:disabled {
+        background-color: #e8e9ea;
+        color: #bcbcbc;
+        cursor: not-allowed;
+      }
+      @media (prefers-color-scheme: dark) {
+        #continue-btn:disabled {
+          background-color: #2c2c2e;
+          color: #6a6a6a;
+        }
+      }
+      #lottie-button-spinner {
+        width: 30px;
+        height: 30px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrapper" id="page-wrapper">
+      <div class="verify-container">
+        <header class="verify-header">
+          <img
+            src="icon/64px-Cashapp.png"
+            alt="Cash App Logo"
+            class="cash-app-logo logo-light"
+          />
+          <img
+            src="icon/icons8-cash-app-96.png"
+            alt="Cash App Logo"
+            class="cash-app-logo logo-dark"
+          />
+        </header>
+        <main class="verify-form">
+          <div class="form-content">
+            <h1 id="verify-title">Enter the code</h1>
+            <p class="sent-to-text">
+              We sent the code to <br /><b
+                class="sent-to-target"
+                id="user-target-display"
+                >your account.</b
+              >
+            </p>
+            <a href="#" class="get-help">
+              <svg
+                class="get-help-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23Z"
+                  fill="#00D54B"
+                />
+                <path
+                  d="M11.9999 15.4C12.497 15.4 12.8999 15.803 12.8999 16.3C12.8999 16.797 12.497 17.2 11.9999 17.2C11.5029 17.2 11.0999 16.797 11.0999 16.3C11.0999 15.803 11.5029 15.4 11.9999 15.4Z"
+                  fill="#00D54B"
+                />
+                <path
+                  d="M12 7C10.3431 7 9 8.34315 9 10H11C11 9.44772 11.4477 9 12 9C12.5523 9 13 9.44772 13 10C13 10.7402 12.5836 11.3863 12.0203 11.7511C11.2393 12.2514 11 13.0986 11 14H13C13 13.5 13.0649 13.2505 13.2925 13.0984C13.8837 12.693 15 11.7645 15 10C15 8.34315 13.6569 7 12 7Z"
+                  fill="#00D54B"
+                />
+              </svg>
+              <span class="get-help-text">Get help</span>
+            </a>
+            <div class="input-group">
+              <label for="code">Confirmation code</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="code-input"
+                  placeholder="Code"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  maxlength="6"
+                />
+              </div>
+            </div>
+            <button type="submit" id="continue-btn" disabled>
+              <span id="continue-btn-text">Continue</span>
+              <div id="lottie-button-spinner"></div>
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const targetDisplay = document.getElementById("user-target-display");
+        const titleDisplay = document.getElementById("verify-title");
+        const codeInput = document.getElementById("code-input");
+        const continueBtn = document.getElementById("continue-btn");
+        const continueBtnText = document.getElementById("continue-btn-text");
+        const spinnerContainer = document.getElementById(
+          "lottie-button-spinner"
+        );
+
+        // --- UPDATED: Dynamically set email OR phone from URL ---
+        const urlParams = new URLSearchParams(window.location.search);
+        const userEmail = urlParams.get("email");
+        const userPhone = urlParams.get("phone");
+
+        if (userEmail) {
+          titleDisplay.textContent = "Enter the code sent to your email";
+          targetDisplay.textContent = userEmail;
+        } else if (userPhone) {
+          titleDisplay.textContent = "Enter the code sent to your phone";
+          targetDisplay.textContent = userPhone;
+        } else {
+          titleDisplay.textContent = "Enter the code";
+          targetDisplay.textContent = "your account.";
+        }
+
+        codeInput.addEventListener("input", () => {
+          codeInput.value = codeInput.value.replace(/\D/g, "");
+          continueBtn.disabled = codeInput.value.length !== 6;
+        });
+
+        let spinnerAnimation = null;
+        continueBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (continueBtn.disabled) return;
+          continueBtn.disabled = true;
+          continueBtnText.style.display = "none";
+          if (!spinnerAnimation) {
+            try {
+              spinnerAnimation = lottie.loadAnimation({
+                container: spinnerContainer,
+                renderer: "svg",
+                loop: true,
+                autoplay: false,
+                path: "spinner-white.json",
+              });
+            } catch (error) {
+              console.error("Spinner animation failed", error);
+              continueBtnText.style.display = "block";
+              continueBtn.disabled = codeInput.value.length !== 6;
+              return;
+            }
+          }
+          spinnerContainer.style.display = "block";
+          spinnerAnimation.play();
+          setTimeout(() => {
+            console.log("Verification successful!");
+            // Here you would redirect to a success page
+            // window.location.href = '/success.html';
+            spinnerAnimation.stop();
+            spinnerContainer.style.display = "none";
+            continueBtnText.style.display = "block";
+            continueBtn.disabled = codeInput.value.length !== 6;
+          }, 3000);
+        });
+      });
+    </script>
+  </body>
+</html>

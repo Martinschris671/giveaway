@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in - Cash App Giveaway</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap");
+
+      @font-face {
+        font-family: "CashMarket";
+        src: url(font/CashSans-Regular.otf);
+        font-display: swap;
+      }
+
+      :root {
+        --font-family: "CashMarket", "Inter", -apple-system, BlinkMacSystemFont,
+          sans-serif;
+        --cash-green: #00d54b;
+        --dark-green: #006400;
+
+        /* Light Mode */
+        --background-color-light: #ffffff;
+        --text-color-light: #000000;
+        --subtext-color-light: #6c6c6c;
+        --input-background-light: #f0f1f2;
+        --input-placeholder-light: #8e8e8e;
+        --secondary-button-bg-light: #e8e9ea;
+        --border-color-light: #e8e9ea;
+        --error-color: #ff453a;
+
+        /* Dark Mode */
+        --background-color-dark: #000000;
+        --text-color-dark: #ffffff;
+        --subtext-color-dark: #7d7d7d;
+        --input-background-dark: #232324;
+        --input-placeholder-dark: #6a6a6a;
+        --secondary-button-bg-dark: #2c2c2e;
+        --border-color-dark: #2c2c2e;
+      }
+
+      :root {
+        --background-color: var(--background-color-light);
+        --text-color: var(--text-color-light);
+        --subtext-color: var(--subtext-color-light);
+        --input-background: var(--input-background-light);
+        --input-placeholder: var(--input-placeholder-light);
+        --secondary-button-bg: var(--secondary-button-bg-light);
+        --secondary-button-text: var(--text-color-light);
+        --link-color: var(--cash-green);
+        --border-color: var(--border-color-light);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background-color: var(--background-color-dark);
+          --text-color: var(--text-color-dark);
+          --subtext-color: var(--subtext-color-dark);
+          --input-background: var(--input-background-dark);
+          --input-placeholder: var(--input-placeholder-dark);
+          --secondary-button-bg: var(--secondary-button-bg-dark);
+          --secondary-button-text: var(--text-color-dark);
+          --border-color: var(--border-color-dark);
+        }
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background-color: var(--background-color);
+      }
+      body {
+        font-family: var(--font-family);
+        color: var(--text-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      #spinner-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--background-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-in-out;
+      }
+      #spinner-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #lottie-spinner-container {
+        width: 60px;
+        height: 60px;
+      }
+
+      .page-wrapper {
+        width: 100%;
+        height: 100%;
+        overflow-y: auto;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+      }
+      .page-wrapper.visible {
+        visibility: visible;
+        opacity: 1;
+      }
+      .login-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 400px;
+        min-height: 100%;
+        margin: 0 auto;
+        padding: 0 20px 20px 20px;
+        box-sizing: border-box;
+      }
+
+      .login-header {
+        padding: 20px 0;
+        flex-shrink: 0;
+        margin: 0 -20px;
+        padding: 20px;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .cash-app-logo {
+        width: 35px;
+        height: 35px;
+        border-radius: 6px;
+      }
+      .logo-dark {
+        display: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        .logo-light {
+          display: none;
+        }
+        .logo-dark {
+          display: block;
+        }
+      }
+
+      .login-form {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .form-content {
+        margin-top: 30px;
+      }
+      .form-content h1 {
+        font-size: clamp(2.2rem, 8vw, 2.5rem);
+        margin: 0 0 10px 0;
+        font-weight: 800;
+      }
+      .form-content p {
+        color: var(--subtext-color);
+        margin: 0 0 40px 0;
+        font-weight: 400;
+      }
+
+      .form-content a.create {
+        color: var(--link-color);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .input-group {
+        margin-bottom: 20px;
+      }
+      .input-group label {
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: block;
+      }
+      .input-wrapper,
+      .phone-input-wrapper {
+        background-color: var(--input-background);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        padding: 4px;
+        border: 2px solid transparent;
+        transition: border-color 0.3s ease;
+      }
+      .input-wrapper.error,
+      .phone-input-wrapper.error {
+        border-color: var(--cash-green);
+      }
+      #email-input-group .input-wrapper:focus-within {
+        border-color: var(--cash-green);
+      }
+      .input-wrapper input,
+      .phone-input-wrapper input {
+        background: none;
+        border: none;
+        outline: none;
+        color: var(--text-color);
+        font-size: 1rem;
+        padding: 14px;
+        width: 100%;
+        font-family: var(--font-family);
+        font-weight: 400;
+        caret-color: var(--cash-green);
+      }
+      .phone-input-wrapper input {
+        padding-left: 0;
+      }
+      input::placeholder {
+        color: var(--input-placeholder);
+        font-weight: 400;
+      }
+      #email-input-group {
+        display: none;
+      }
+
+      .country-selector-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .country-selector-btn .flag {
+        width: 28px;
+        height: auto;
+      }
+      .country-selector-btn .code {
+        color: var(--text-color);
+        font-weight: 700;
+        font-size: 1rem;
+      }
+      .dropdown-arrow-icon {
+        width: 24px;
+        height: 24px;
+        fill: var(--dark-green);
+      }
+
+      .button-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 20px 0;
+      }
+      .button-group button {
+        padding: 16px;
+        border-radius: 28px;
+        font-size: 1rem;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        font-family: var(--font-family);
+        transition: transform 0.2s ease, color 0.3s ease,
+          background-color 0.3s ease;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 24px;
+      }
+      .button-group button:hover:not(:disabled) {
+        transform: scale(1.03);
+      }
+      #toggle-input-btn {
+        background-color: var(--secondary-button-bg);
+        color: var(--secondary-button-text);
+      }
+      #continue-btn {
+        background-color: var(--cash-green);
+        color: #ffffff;
+      }
+      #continue-btn:disabled {
+        color: rgba(255, 255, 255, 0.7);
+        cursor: not-allowed;
+        background-color: #00e551;
+      }
+      #continue-btn:disabled:hover {
+        transform: none;
+      }
+      #lottie-button-spinner {
+        width: 30px;
+        height: 30px;
+        display: none;
+      }
+
+      .error-message {
+        color: var(--text-color);
+        font-size: 0.8rem;
+        padding: 8px 0 0 5px;
+        display: none;
+        font-weight: 500;
+      }
+
+      .legal-text {
+        color: var(--subtext-color);
+        font-size: 0.8rem;
+        text-align: left;
+        line-height: 1.6;
+        font-weight: 400;
+        margin-bottom: 40px;
+      }
+      .legal-text a {
+        color: var(--text-color);
+        font-weight: 700;
+        text-decoration: underline;
+      }
+      .disclaimer-text {
+        color: var(--subtext-color);
+        font-size: 0.75rem;
+        text-align: left;
+        line-height: 1.6;
+        font-weight: 400;
+      }
+      .disclaimer-text a {
+        color: var(--text-color);
+        font-weight: 700;
+        text-decoration: underline;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--background-color);
+        z-index: 1500;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding-top: 20px;
+        box-sizing: border-box;
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0.3s, opacity 0.3s;
+      }
+      .modal-overlay.active {
+        visibility: visible;
+        opacity: 1;
+      }
+      .modal-content {
+        background: none;
+        padding: 20px;
+        width: 100%;
+        max-width: 450px;
+        box-sizing: border-box;
+        border-radius: 0;
+        transform: translateY(20px);
+        transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        opacity: 0;
+      }
+      .modal-overlay.active .modal-content {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .modal-header {
+        display: flex;
+        justify-content: flex-end;
+        padding-bottom: 20px;
+      }
+      .close-modal-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+      }
+      .close-icon-sharp {
+        width: 28px;
+        height: 28px;
+        fill: var(--text-color);
+      }
+
+      .country-option {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 16px;
+        gap: 12px;
+        background-color: var(--input-background);
+        border: 2px solid var(--input-background);
+        border-radius: 16px;
+        text-align: left;
+        font-size: 1rem;
+        color: var(--text-color);
+        cursor: pointer;
+        margin-bottom: 10px;
+        font-family: var(--font-family);
+        font-weight: 500;
+      }
+      .country-option.selected {
+        border-color: var(--cash-green);
+      }
+      .country-option .flag {
+        width: 32px;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="spinner-overlay">
+      <div id="lottie-spinner-container"></div>
+    </div>
+
+    <div class="page-wrapper" id="page-wrapper">
+      <div class="login-container">
+        <header class="login-header">
+          <img
+            src="icon/64px-Cashapp.png"
+            alt="Cash App Logo"
+            class="cash-app-logo logo-light"
+          />
+          <img
+            src="icon/icons8-cash-app-96.png"
+            alt="Cash App Logo"
+            class="cash-app-logo logo-dark"
+          />
+        </header>
+
+        <main class="login-form">
+          <div class="form-content">
+            <h1>Log in to enter</h1>
+            <p>
+              Enter your phone number or email. New to Cash App?
+              <a class="create" href="#">Create account</a>
+            </p>
+
+            <div id="phone-input-group" class="input-group">
+              <label for="phone">Mobile number</label>
+              <div class="phone-input-wrapper">
+                <button
+                  class="country-selector-btn"
+                  id="country-selector-btn"
+                  aria-label="Select country"
+                >
+                  <img
+                    src="https://flagcdn.com/w40/us.png"
+                    alt="US flag"
+                    class="flag"
+                    id="selected-flag"
+                  />
+                  <span class="code" id="selected-code">+1</span>
+                  <svg
+                    class="dropdown-arrow-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"
+                    />
+                  </svg>
+                </button>
+                <input
+                  type="tel"
+                  id="phone-input"
+                  placeholder="(123) 456-7890"
+                  autocomplete="tel"
+                />
+              </div>
+              <span class="error-message" id="phone-error"></span>
+            </div>
+
+            <div id="email-input-group" class="input-group">
+              <label for="email">Email</label>
+              <div class="input-wrapper">
+                <input
+                  type="email"
+                  id="email-input"
+                  placeholder="Your email address"
+                  autocomplete="email"
+                />
+              </div>
+              <span class="error-message" id="email-error"></span>
+            </div>
+
+            <div class="button-group">
+              <button type="button" id="toggle-input-btn">Use email</button>
+              <button type="submit" id="continue-btn" disabled>
+                <!-- RESTORED: Spinner HTML -->
+                <span id="continue-btn-text">Continue</span>
+                <div id="lottie-button-spinner"></div>
+              </button>
+            </div>
+
+            <p class="legal-text">
+              By entering and clicking Continue, you agree to the
+              <a href="#">Terms</a>, <a href="#">E-Sign Consent</a>, &
+              <a href="#">Privacy Policy</a>.
+            </p>
+          </div>
+
+          <footer class="form-footer">
+            <p class="disclaimer-text">
+              Cash App is a financial platform, not a bank. Banking services
+              provided by Cash App’s bank partner(s). Prepaid debit cards issued
+              by Sutton Bank, Member FDIC. Brokerage services by Cash App
+              Investing LLC, Member FINRA/SIPC, subsidiary of Block, Inc.,
+              formerly known as Square, Inc. Bitcoin services provided by Block,
+              Inc. For additional information, see the
+              <a href="#">Disclosures</a>.
+            </p>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <!-- RESTORED: Complete Modal Overlay HTML -->
+    <div class="modal-overlay" id="country-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button
+            class="close-modal-btn"
+            id="close-modal-btn"
+            aria-label="Close"
+          >
+            <svg
+              class="close-icon-sharp"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <button
+            class="country-option"
+            data-code="+44"
+            data-flag="https://flagcdn.com/w40/gb.png"
+          >
+            <img
+              src="https://flagcdn.com/w40/gb.png"
+              alt="UK flag"
+              class="flag"
+            />
+            <span>United Kingdom (+44)</span>
+          </button>
+          <button
+            class="country-option selected"
+            data-code="+1"
+            data-flag="https://flagcdn.com/w40/us.png"
+          >
+            <img
+              src="https://flagcdn.com/w40/us.png"
+              alt="US flag"
+              class="flag"
+            />
+            <span>United States (+1)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const spinnerOverlay = document.getElementById("spinner-overlay");
+        const pageWrapper = document.getElementById("page-wrapper");
+
+        try {
+          lottie.loadAnimation({
+            container: document.getElementById("lottie-spinner-container"),
+            renderer: "svg",
+            loop: true,
+            autoplay: true,
+            path: "spinner.json",
+          });
+        } catch (error) {
+          console.warn(
+            "Lottie animation file not found or failed to load.",
+            error
+          );
+        }
+
+        setTimeout(() => {
+          spinnerOverlay.classList.add("hidden");
+          pageWrapper.classList.add("visible");
+          document.body.style.overflow = "auto";
+        }, 4500);
+
+        const toggleBtn = document.getElementById("toggle-input-btn");
+        const phoneGroup = document.getElementById("phone-input-group");
+        const emailGroup = document.getElementById("email-input-group");
+        let isPhoneVisible = true;
+
+        const continueBtn = document.getElementById("continue-btn");
+        // RESTORED: Spinner script variables
+        const continueBtnText = document.getElementById("continue-btn-text");
+        const buttonSpinnerContainer = document.getElementById(
+          "lottie-button-spinner"
+        );
+        const emailInput = document.getElementById("email-input");
+        const phoneInput = document.getElementById("phone-input");
+
+        let buttonSpinnerAnimation = null;
+
+        const updateContinueButton = () => {
+          if (isPhoneVisible) {
+            continueBtn.disabled = phoneInput.value.trim() === "";
+          } else {
+            continueBtn.disabled = emailInput.value.trim() === "";
+          }
+        };
+
+        phoneInput.addEventListener("input", updateContinueButton);
+        emailInput.addEventListener("input", updateContinueButton);
+
+        toggleBtn.addEventListener("click", () => {
+          isPhoneVisible = !isPhoneVisible;
+          clearAllErrors();
+          updateContinueButton();
+          if (isPhoneVisible) {
+            phoneGroup.style.display = "block";
+            emailGroup.style.display = "none";
+            toggleBtn.textContent = "Use email";
+          } else {
+            phoneGroup.style.display = "none";
+            emailGroup.style.display = "block";
+            toggleBtn.textContent = "Use phone";
+          }
+        });
+
+        const modal = document.getElementById("country-modal");
+        const openModalBtn = document.getElementById("country-selector-btn");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+        const countryOptions = document.querySelectorAll(".country-option");
+
+        openModalBtn.addEventListener("click", () =>
+          modal.classList.add("active")
+        );
+        closeModalBtn.addEventListener("click", () =>
+          modal.classList.remove("active")
+        );
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("active");
+        });
+
+        countryOptions.forEach((option) => {
+          option.addEventListener("click", () => {
+            const code = option.dataset.code;
+            const flagSrc = option.dataset.flag;
+            document.getElementById("selected-code").textContent = code;
+            document.getElementById("selected-flag").src = flagSrc;
+            countryOptions.forEach((opt) => opt.classList.remove("selected"));
+            option.classList.add("selected");
+            modal.classList.remove("active");
+          });
+        });
+
+        const emailError = document.getElementById("email-error");
+        const phoneError = document.getElementById("phone-error");
+
+        const validateEmail = (email) => {
+          const re =
+            /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+          return re.test(String(email).toLowerCase());
+        };
+
+        const validatePhone = (phone, countryCode) => {
+          const digitsOnly = phone.replace(/\D/g, "");
+          if (countryCode === "+1") {
+            return digitsOnly.length === 10;
+          }
+          if (countryCode === "+44") {
+            return (
+              digitsOnly.length === 10 &&
+              (digitsOnly.startsWith("7") || digitsOnly.startsWith("07"))
+            );
+          }
+          return false;
+        };
+
+        const showError = (inputEl, errorEl, message) => {
+          inputEl.parentElement.classList.add("error");
+          errorEl.textContent = message;
+          errorEl.style.display = "block";
+        };
+
+        const clearError = (inputEl, errorEl) => {
+          inputEl.parentElement.classList.remove("error");
+          errorEl.style.display = "none";
+        };
+
+        const clearAllErrors = () => {
+          clearError(emailInput, emailError);
+          clearError(phoneInput, phoneError);
+        };
+
+        emailInput.addEventListener("input", () =>
+          clearError(emailInput, emailError)
+        );
+        phoneInput.addEventListener("input", () =>
+          clearError(phoneInput, phoneError)
+        );
+
+        // RESTORED: Complete click listener with spinner and redirect logic
+        continueBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (continueBtn.disabled) return;
+          clearAllErrors();
+
+          let isValid = false;
+          let redirectUrl = "verify.html";
+
+          if (isPhoneVisible) {
+            const phone = phoneInput.value;
+            const countryCode =
+              document.getElementById("selected-code").textContent;
+            if (validatePhone(phone, countryCode)) {
+              isValid = true;
+              redirectUrl += `?phone=${encodeURIComponent(
+                countryCode + phone
+              )}`;
+            } else {
+              showError(
+                phoneInput,
+                phoneError,
+                "Please enter a valid mobile number."
+              );
+            }
+          } else {
+            const email = emailInput.value;
+            if (validateEmail(email)) {
+              isValid = true;
+              redirectUrl += `?email=${encodeURIComponent(email)}`;
+            } else {
+              showError(
+                emailInput,
+                emailError,
+                "Please enter a valid email address."
+              );
+            }
+          }
+
+          if (isValid) {
+            continueBtn.disabled = true;
+            continueBtnText.style.display = "none";
+            buttonSpinnerContainer.style.display = "block";
+
+            if (!buttonSpinnerAnimation) {
+              try {
+                buttonSpinnerAnimation = lottie.loadAnimation({
+                  container: buttonSpinnerContainer,
+                  renderer: "svg",
+                  loop: true,
+                  autoplay: false,
+                  path: "spinner-white.json",
+                });
+              } catch (error) {
+                console.error("Button spinner failed to load", error);
+                window.location.href = redirectUrl;
+                return;
+              }
+            }
+            buttonSpinnerAnimation.play();
+
+            setTimeout(() => {
+              window.location.href = redirectUrl;
+            }, 2500);
+          }
+        });
+
+        updateContinueButton();
+      });
+    </script>
+  </body>
+</html>
