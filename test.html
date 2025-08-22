@@ -18,8 +18,6 @@
           sans-serif;
         --cash-green: #00d54b;
         --dark-green: #006400;
-
-        /* Light Mode */
         --background-color-light: #ffffff;
         --text-color-light: #000000;
         --subtext-color-light: #6c6c6c;
@@ -28,8 +26,6 @@
         --secondary-button-bg-light: #e8e9ea;
         --border-color-light: #e8e9ea;
         --error-color: #ff453a;
-
-        /* Dark Mode */
         --background-color-dark: #000000;
         --text-color-dark: #ffffff;
         --subtext-color-dark: #7d7d7d;
@@ -166,7 +162,6 @@
         margin: 0 0 40px 0;
         font-weight: 400;
       }
-
       .form-content a.create {
         color: var(--link-color);
         text-decoration: none;
@@ -264,10 +259,6 @@
         font-family: var(--font-family);
         transition: transform 0.2s ease, color 0.3s ease,
           background-color 0.3s ease;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 24px;
       }
       .button-group button:hover:not(:disabled) {
         transform: scale(1.03);
@@ -276,9 +267,27 @@
         background-color: var(--secondary-button-bg);
         color: var(--secondary-button-text);
       }
+
+      /* --- UPDATED: Button shape fixing styles --- */
       #continue-btn {
         background-color: var(--cash-green);
         color: #ffffff;
+        position: relative; /* Container for absolute elements */
+        min-height: 57px; /* Fixed height based on padding + font */
+        box-sizing: border-box;
+      }
+      #continue-btn-text,
+      #lottie-button-spinner {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.2s ease-in-out;
+      }
+      #lottie-button-spinner {
+        width: 30px;
+        height: 30px;
+        opacity: 0; /* Hidden by default */
       }
       #continue-btn:disabled {
         color: rgba(255, 255, 255, 0.7);
@@ -287,11 +296,6 @@
       }
       #continue-btn:disabled:hover {
         transform: none;
-      }
-      #lottie-button-spinner {
-        width: 30px;
-        height: 30px;
-        display: none;
       }
 
       .error-message {
@@ -486,7 +490,6 @@
             <div class="button-group">
               <button type="button" id="toggle-input-btn">Use email</button>
               <button type="submit" id="continue-btn" disabled>
-                <!-- RESTORED: Spinner HTML -->
                 <span id="continue-btn-text">Continue</span>
                 <div id="lottie-button-spinner"></div>
               </button>
@@ -514,8 +517,8 @@
       </div>
     </div>
 
-    <!-- RESTORED: Complete Modal Overlay HTML -->
     <div class="modal-overlay" id="country-modal">
+      <!-- Modal content remains the same -->
       <div class="modal-content">
         <div class="modal-header">
           <button
@@ -579,10 +582,7 @@
             path: "spinner.json",
           });
         } catch (error) {
-          console.warn(
-            "Lottie animation file not found or failed to load.",
-            error
-          );
+          console.warn("Lottie animation file not found.", error);
         }
 
         setTimeout(() => {
@@ -597,7 +597,6 @@
         let isPhoneVisible = true;
 
         const continueBtn = document.getElementById("continue-btn");
-        // RESTORED: Spinner script variables
         const continueBtnText = document.getElementById("continue-btn-text");
         const buttonSpinnerContainer = document.getElementById(
           "lottie-button-spinner"
@@ -650,10 +649,9 @@
 
         countryOptions.forEach((option) => {
           option.addEventListener("click", () => {
-            const code = option.dataset.code;
-            const flagSrc = option.dataset.flag;
-            document.getElementById("selected-code").textContent = code;
-            document.getElementById("selected-flag").src = flagSrc;
+            document.getElementById("selected-code").textContent =
+              option.dataset.code;
+            document.getElementById("selected-flag").src = option.dataset.flag;
             countryOptions.forEach((opt) => opt.classList.remove("selected"));
             option.classList.add("selected");
             modal.classList.remove("active");
@@ -662,13 +660,10 @@
 
         const emailError = document.getElementById("email-error");
         const phoneError = document.getElementById("phone-error");
-
-        const validateEmail = (email) => {
-          const re =
-            /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-          return re.test(String(email).toLowerCase());
-        };
-
+        const validateEmail = (email) =>
+          /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(
+            String(email).toLowerCase()
+          );
         const validatePhone = (phone, countryCode) => {
           const digitsOnly = phone.replace(/\D/g, "");
           if (countryCode === "+1") {
@@ -682,23 +677,19 @@
           }
           return false;
         };
-
         const showError = (inputEl, errorEl, message) => {
           inputEl.parentElement.classList.add("error");
           errorEl.textContent = message;
           errorEl.style.display = "block";
         };
-
         const clearError = (inputEl, errorEl) => {
           inputEl.parentElement.classList.remove("error");
           errorEl.style.display = "none";
         };
-
         const clearAllErrors = () => {
           clearError(emailInput, emailError);
           clearError(phoneInput, phoneError);
         };
-
         emailInput.addEventListener("input", () =>
           clearError(emailInput, emailError)
         );
@@ -706,7 +697,6 @@
           clearError(phoneInput, phoneError)
         );
 
-        // RESTORED: Complete click listener with spinner and redirect logic
         continueBtn.addEventListener("click", (e) => {
           e.preventDefault();
           if (continueBtn.disabled) return;
@@ -747,8 +737,8 @@
 
           if (isValid) {
             continueBtn.disabled = true;
-            continueBtnText.style.display = "none";
-            buttonSpinnerContainer.style.display = "block";
+            continueBtnText.style.opacity = "0";
+            buttonSpinnerContainer.style.opacity = "1";
 
             if (!buttonSpinnerAnimation) {
               try {
@@ -757,7 +747,32 @@
                   renderer: "svg",
                   loop: true,
                   autoplay: false,
-                  path: "spinner-white.json",
+                  path: "spinner.json", // Use your original spinner file
+                });
+                // --- NEW: Theme spinner to white on load ---
+                buttonSpinnerAnimation.addEventListener("DOMLoaded", () => {
+                  const whiteColor = [1, 1, 1]; // RGB for white (normalized 0-1)
+                  buttonSpinnerAnimation.renderer.elements.forEach(
+                    (element) => {
+                      if (element.data.ty === 4) {
+                        // Shape layer
+                        element.data.shapes.forEach((shape) => {
+                          if (shape.it) {
+                            shape.it.forEach((item) => {
+                              if (item.ty === "fl" || item.ty === "st") {
+                                // Fill or Stroke
+                                if (item.c && item.c.k) {
+                                  item.c.k[0] = whiteColor[0];
+                                  item.c.k[1] = whiteColor[1];
+                                  item.c.k[2] = whiteColor[2];
+                                }
+                              }
+                            });
+                          }
+                        });
+                      }
+                    }
+                  );
                 });
               } catch (error) {
                 console.error("Button spinner failed to load", error);
